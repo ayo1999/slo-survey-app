@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="text-2xl font-bold mb-4">Detail Survei #{{ row.id }}</h1>
+<div class="bg-white p-4 rounded shadow space-y-2">
+  <div><span class="font-semibold">Tanggal:</span> {{ row.tanggal }}</div>
+  <div><span class="font-semibold">Nomor Formulir:</span> {{ row.nomor_form or '-' }}</div>
+  <div><span class="font-semibold">Nama Unit:</span> {{ row.nama_unit }}</div>
+  <div><span class="font-semibold">Lokasi:</span> {{ row.lokasi or '-' }}</div>
+  <div><span class="font-semibold">Inspeksi Oleh:</span> {{ row.inspeksi_oleh or '-' }}</div>
+  <div><span class="font-semibold">Kategori:</span> {{ row.kategori or '-' }}</div>
+  <div><span class="font-semibold">Hasil:</span> {{ row.hasil }}</div>
+  <div><span class="font-semibold">Skor Kepatuhan:</span> {{ row.skor_kepatuhan if row.skor_kepatuhan is not none else '-' }}</div>
+  <div><span class="font-semibold">Catatan:</span><br/> {{ row.catatan or '-' }}</div>
+  <div><span class="font-semibold">Lampiran:</span>
+    {% if row.lampiran %}
+      <a href="/{{ row.lampiran }}" class="text-blue-600 hover:underline" target="_blank">Unduh/lihat</a>
+    {% else %}
+      -
+    {% endif %}
+  </div>
+  <div class="text-sm text-gray-500">Dibuat pada: {{ row.dibuat_pada }}</div>
+</div>
+
+<div class="mt-4">
+  <a href="{{ url_for('list_records') }}" class="px-4 py-2 border rounded">Kembali</a>
+</div>
+{% endblock %}

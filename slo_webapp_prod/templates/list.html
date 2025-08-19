@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="text-2xl font-bold mb-4">Rekap Survei</h1>
+
+<form method="get" class="bg-white p-4 rounded shadow mb-4 grid grid-cols-1 md:grid-cols-6 gap-3">
+  <input type="text" name="q" value="{{ q }}" placeholder="Cari nama/lokasi/nomor form" class="border rounded p-2 md:col-span-2"/>
+  <select name="hasil" class="border rounded p-2">
+    <option value="">Hasil (semua)</option>
+    {% for o in outcomes %}
+      <option value="{{ o }}" {% if hasil==o %}selected{% endif %}>{{ o }}</option>
+    {% endfor %}
+  </select>
+  <select name="kategori" class="border rounded p-2">
+    <option value="">Kategori (semua)</option>
+    {% for k in categories %}
+      <option value="{{ k }}" {% if kategori==k %}selected{% endif %}>{{ k }}</option>
+    {% endfor %}
+  </select>
+  <input type="date" name="dari" value="{{ dari }}" class="border rounded p-2"/>
+  <input type="date" name="sampai" value="{{ sampai }}" class="border rounded p-2"/>
+  <div class="flex gap-2 items-center">
+    <button class="bg-blue-600 text-white px-4 py-2 rounded" type="submit">Filter</button>
+    <a class="px-4 py-2 border rounded" href="{{ url_for('list_records') }}">Reset</a>
+    <a class="px-4 py-2 border rounded" href="{{ url_for('export', q=q, hasil=hasil, kategori=kategori, dari=dari, sampai=sampai) }}">Export Excel</a>
+    <a class="px-4 py-2 border rounded" href="{{ url_for('show_form') }}">+ Input</a>
+  </div>
+</form>
+
+<div class="bg-white rounded shadow overflow-x-auto">
+  <table class="min-w-full">
+    <thead class="bg-gray-100">
+      <tr>
+        <th class="px-3 py-2 text-left text-sm font-semibold">ID</th>
+        <th class="px-3 py-2 text-left text-sm font-semibold">Tanggal</th>
+        <th class="px-3 py-2 text-left text-sm font-semibold">Nomor Form</th>
+        <th class="px-3 py-2 text-left text-sm font-semibold">Nama Unit</th>
+        <th class="px-3 py-2 text-left text-sm font-semibold">Lokasi</th>
+        <th class="px-3 py-2 text-left text-sm font-semibold">Kategori</th>
+        <th class="px-3 py-2 text-left text-sm font-semibold">Hasil</th>
+        <th class="px-3 py-2 text-left text-sm font-semibold">Skor</th>
+        <th class="px-3 py-2 text-left text-sm font-semibold">Aksi</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for r in rows %}
+      <tr class="border-t">
+        <td class="px-3 py-2">{{ r.id }}</td>
+        <td class="px-3 py-2">{{ r.tanggal }}</td>
+        <td class="px-3 py-2">{{ r.nomor_form or '-' }}</td>
+        <td class="px-3 py-2">{{ r.nama_unit }}</td>
+        <td class="px-3 py-2">{{ r.lokasi or '-' }}</td>
+        <td class="px-3 py-2">{{ r.kategori or '-' }}</td>
+        <td class="px-3 py-2">{{ r.hasil }}</td>
+        <td class="px-3 py-2">{{ r.skor_kepatuhan if r.skor_kepatuhan is not none else '-' }}</td>
+        <td class="px-3 py-2 flex gap-2">
+          <a href="{{ url_for('detail', rid=r.id) }}" class="text-blue-600 hover:underline">Detail</a>
+          <a href="{{ url_for('edit_form', rid=r.id) }}" class="text-yellow-700 hover:underline">Edit</a>
+          <form method="post" action="{{ url_for('delete_record', rid=r.id) }}" onsubmit="return confirm('Hapus data ini?');">
+            <button class="text-red-700 underline">Hapus</button>
+          </form>
+        </td>
+      </tr>
+      {% else %}
+      <tr>
+        <td class="px-3 py-4 text-center text-gray-500" colspan="9">Belum ada data.</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="text-2xl font-bold mb-4">Input Survei Sertifikasi Layak Operasi</h1>
+<form action="{{ url_for('submit') }}" method="POST" enctype="multipart/form-data" class="bg-white p-4 rounded shadow space-y-4">
+  <div>
+    <label class="block text-sm font-medium">Nomor Formulir</label>
+    <input type="text" name="nomor_form" class="mt-1 w-full border rounded p-2" placeholder="(opsional)"/>
+  </div>
+  <div>
+    <label class="block text-sm font-medium">Nama Alat/Unit <span class="text-red-500">*</span></label>
+    <input type="text" name="nama_unit" class="mt-1 w-full border rounded p-2" required/>
+  </div>
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+    <div>
+      <label class="block text-sm font-medium">Tanggal Inspeksi <span class="text-red-500">*</span></label>
+      <input type="date" name="tanggal" value="{{ today }}" class="mt-1 w-full border rounded p-2" required/>
+    </div>
+    <div>
+      <label class="block text-sm font-medium">Inspeksi Oleh</label>
+      <input type="text" name="inspeksi_oleh" class="mt-1 w-full border rounded p-2" placeholder="Nama petugas"/>
+    </div>
+    <div>
+      <label class="block text-sm font-medium">Lokasi</label>
+      <input type="text" name="lokasi" class="mt-1 w-full border rounded p-2" placeholder="Gedung/Unit kerja"/>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+    <div>
+      <label class="block text-sm font-medium">Kategori</label>
+      <select name="kategori" class="mt-1 w-full border rounded p-2">
+        <option value="">-- pilih --</option>
+        {% for k in ['Elektrikal','Mekanikal','Sipil','Lainnya'] %}
+          <option value="{{ k }}">{{ k }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div>
+      <label class="block text-sm font-medium">Hasil <span class="text-red-500">*</span></label>
+      <select name="hasil" class="mt-1 w-full border rounded p-2" required>
+        {% for o in ['Layak','Tidak Layak','Perlu Perbaikan'] %}
+          <option value="{{ o }}">{{ o }}</option>
+        {% endfor %}
+      </select>
+    </div>
+  </div>
+
+  <div>
+    <label class="block text-sm font-medium">Skor Kepatuhan (0-100)</label>
+    <input type="number" name="skor_kepatuhan" min="0" max="100" class="mt-1 w-full border rounded p-2"/>
+  </div>
+
+  <div>
+    <label class="block text-sm font-medium">Catatan</label>
+    <textarea name="catatan" rows="4" class="mt-1 w-full border rounded p-2" placeholder="Temuan/observasi penting..."></textarea>
+  </div>
+
+  <div>
+    <label class="block text-sm font-medium">Lampiran (foto/pdf)</label>
+    <input type="file" name="lampiran" accept=".png,.jpg,.jpeg,.webp,.pdf" class="mt-1"/>
+  </div>
+
+  <div class="flex gap-2">
+    <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded">Simpan</button>
+    <a href="{{ url_for('list_records') }}" class="px-4 py-2 border rounded">Lihat Rekap</a>
+  </div>
+</form>
+{% endblock %}
